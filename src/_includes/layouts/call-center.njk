@@ -1,0 +1,21 @@
+---
+layout: layouts/page.njk
+wide: true
+---
+{#- Call-center page (own CMS form): fixed sections in a fixed order - overview,
+    quote strip, queues, highlights, reports, partners - each filled from front
+    matter. A section with nothing to show is left out. The blocks are shared with
+    the IPECS Cloud page (partials/ipc-blocks.njk). -#}
+{%- import "partials/ipc-blocks.njk" as ipc with context -%}
+{{ ipc.overview(overview) }}
+{{ ipc.band(cta, contactForm) }}
+{{ ipc.cards(queues, "queues", "cards", true) }}
+{{ ipc.spots(highlights) }}
+{{ ipc.cards(reports, "reports", "compact") }}
+{{ ipc.cards(partners, "partners", "tiles", true) }}
+
+{%- if contactForm !== false %}
+<div id="contact">
+{% include "partials/contact-cta.njk" %}
+</div>
+{%- endif %}
