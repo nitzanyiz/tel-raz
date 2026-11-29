@@ -749,15 +749,15 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b4231
 .ipc-card p { margin: 0; color: var(--muted); line-height: 1.6; }
 .ipc-more { margin-top: auto; padding-top: 4px; font-weight: 700; color: var(--blue); text-decoration: none; }
 .ipc-more:hover, .ipc-more:focus-visible { text-decoration: underline; }
-.ipc-grid--audience { gap: 16px; grid-template-columns: repeat(4, 1fr); }
-.ipc-grid--audience .ipc-card { align-items: center; text-align: center; border-top: 4px solid var(--blue); }
-@media (max-width: 980px) { .ipc-grid--audience { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .ipc-grid--audience { grid-template-columns: 1fr; } }
-.ipc-grid--security { gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
-.ipc-grid--security .ipc-card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 18px; }
-.ipc-grid--security .ipc-card > div { gap: 4px; }
-.ipc-grid--security h3 { font-size: 1rem; }
-.ipc-grid--security p { font-size: .95rem; }
+.ipc-grid--tiles { gap: 16px; grid-template-columns: repeat(4, 1fr); }
+.ipc-grid--tiles .ipc-card { align-items: center; text-align: center; border-top: 4px solid var(--blue); }
+@media (max-width: 980px) { .ipc-grid--tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .ipc-grid--tiles { grid-template-columns: 1fr; } }
+.ipc-grid--compact { gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.ipc-grid--compact .ipc-card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 18px; }
+.ipc-grid--compact .ipc-card > div { gap: 4px; }
+.ipc-grid--compact h3 { font-size: 1rem; }
+.ipc-grid--compact p { font-size: .95rem; }
 .ipc-band { margin-top: 48px; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 28px clamp(20px, 4vw, 40px); display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .ipc-band strong { font-size: 1.3rem; display: block; }
 .ipc-band span { color: #c9d1e3; }

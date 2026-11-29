@@ -1,0 +1,87 @@
+{#- Building blocks of the card-style pages (layouts/ipecs-cloud.njk, layouts/call-center.njk).
+    Import with context ({% import "partials/ipc-blocks.njk" as ipc with context %}):
+    linked cards resolve page links against collections.all. Each block renders nothing
+    when it has nothing to show. Highlights and card grids rise in as they come into
+    view ([data-reveal="late"], assets/js/site.js). -#}
+{%- import "partials/icons.njk" as icons -%}
+
+{#- Overview: heading, text, optional picture (text full width without it), short facts. -#}
+{%- macro overview(o) %}
+{%- if o %}
+<article class="prose ipc-overview{% if o.image %} ipc-overview--img{% endif %}">
+  <div class="ipc-overview__intro">
+    {%- if o.heading | filled %}<h2>{{ o.heading }}</h2>{% endif %}
+    {%- if o.text | filled %}<p class="ipc-overview__text">{{ o.text }}</p>{% endif %}
+  </div>
+  {%- if o.image %}
+  <img class="ipc-overview__img" src="{{ o.image }}" alt="{{ o.alt }}">
+  {%- endif %}
+  {%- if o.facts and o.facts.length %}
+  <ul class="ipc-facts">
+    {%- for f in o.facts %}
+    <li><span class="ipc-ico">{{ icons.icon(f.icon) }}</span>{{ f.text }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</article>
+{%- endif %}
+{%- endmacro %}
+
+{#- Card grid section. style: tiles (centred, top border) | cards (icon on top) |
+    compact (icon beside the text). reveal: cards rise in one by one. linked: a card's
+    page link (c.link) shows as a "more" link. -#}
+{%- macro cards(sec, key, style, reveal=false, linked=false) %}
+{%- if sec and sec.cards and sec.cards.length %}
+<section class="ipc-section" data-section="{{ key }}">
+  {%- if sec.heading | filled %}<h2 class="ipc-h2">{{ sec.heading }}</h2>{% endif %}
+  {%- if sec.subtitle | filled %}<p class="ipc-sub">{{ sec.subtitle }}</p>{% endif %}
+  <div class="ipc-grid ipc-grid--{{ style }}"{% if reveal %} data-reveal="late"{% endif %}>
+    {%- for c in sec.cards %}
+    {%- set url = (c.link | pageUrl(collections.all)) if linked else "" %}
+    <div class="ipc-card{% if reveal %} reveal{% endif %}"{% if reveal %} style="--i:{{ loop.index0 }}"{% endif %}>
+      <span class="ipc-ico">{{ icons.icon(c.icon) }}</span>
+      <div>
+        <h3>{{ c.title }}</h3>
+        {%- if c.text | filled %}<p>{{ c.text }}</p>{% endif %}
+        {%- if url %}<a class="ipc-more" href="{{ url }}">{{ c.linkText if (c.linkText | filled) else "לפרטים נוספים" }} <span aria-hidden="true">←</span></a>{% endif %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+{%- endmacro %}
+
+{#- Dark quote strip; the button goes to the contact form below, or to /contact/ without it. -#}
+{%- macro band(cta, contactForm) %}
+{%- if cta and (cta.title | filled) and (cta.button | filled) %}
+<div class="ipc-band">
+  <div><strong>{{ cta.title }}</strong>{% if cta.text | filled %}<span>{{ cta.text }}</span>{% endif %}</div>
+  <a class="btn btn-light" href="{{ '#contact' if contactForm !== false else '/contact/' }}">{{ cta.button }}</a>
+</div>
+{%- endif %}
+{%- endmacro %}
+
+{#- Highlights: text-and-picture blocks, pictures alternating sides. -#}
+{%- macro spots(h) %}
+{%- if h and h.items and h.items.length %}
+<section class="ipc-section" data-section="highlights">
+  {%- if h.heading | filled %}<h2 class="ipc-h2">{{ h.heading }}</h2>{% endif %}
+  <div class="ipc-spots">
+    {%- for it in h.items %}
+    <section class="ipc-spot" data-reveal="late">
+      <div class="ipc-spot__text reveal">
+        {%- if it.tag | filled %}<span class="ipc-tag">{{ it.tag }}</span>{% endif %}
+        <h3>{{ it.title }}</h3>
+        {%- if it.text | filled %}<p>{{ it.text }}</p>{% endif %}
+        {%- if it.points and it.points.length %}
+        <ul>{% for p in it.points %}<li>{{ p }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </div>
+      <div class="ipc-spot__img reveal">{% if it.image %}<img src="{{ it.image }}" alt="{{ it.alt }}" loading="lazy">{% endif %}</div>
+    </section>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+{%- endmacro %}
