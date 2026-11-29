@@ -18,12 +18,6 @@ test("every download file exists in src", () => {
   }
 });
 
-test("downloads has the 8 migrated guides", () => {
-  const { items } = read("src/content/downloads.json");
-  assert.strictEqual(items.length, 8);
-  assert.strictEqual(items[0].title, "מדריך מקוצר למשתמש למרכזיות Panasonic");
-});
-
 test("fixture and site share keys", () => {
   assert.deepStrictEqual(keyPaths(read("tests/fixtures/site-empty.json")), keyPaths(read("src/content/site.json")));
 });

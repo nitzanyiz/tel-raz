@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const { buildSite, load } = require("./helpers/build");
+const SITE = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/content/site.json"), "utf8"));
 
 const requiredNames = ($, form) =>
   form.find("[required]").map((_, el) => $(el).attr("name")).get();
@@ -63,7 +64,7 @@ test("contact page shows map for a real address", () => {
 
 // Contact form CTA: ringing button, send status lines, staggered entrance (all three places).
 for (const [url, label] of [["/", "home strip"], ["/contact/", "contact page"], ["/call-center/", "content page"]]) {
-  test(`contact form CTA markup – ${label}`, () => {
+  test(`contact form CTA markup - ${label}`, () => {
     const $ = load(buildSite("preview"), url);
     const form = $('form[name="contact"]');
     const btn = form.find("button.cta-btn");
@@ -72,7 +73,7 @@ for (const [url, label] of [["/", "home strip"], ["/contact/", "contact page"], 
     assert.strictEqual(btn.find(".cta-label").text().trim(), "דברו איתנו");
     const err = form.find('p.form-error[hidden][role="alert"]');
     assert.match(err.text(), /השליחה נכשלה\. נסו שוב, או התקשרו אלינו:/);
-    assert.strictEqual(err.find('a[href^="tel:"]').text().trim(), "09-7601760");
+    assert.strictEqual(err.find('a[href^="tel:"]').text().trim(), SITE.phoneDisplay);
     assert.strictEqual(form.find('p.form-status.visually-hidden[role="status"]').length, 1);
     const section = form.closest("[data-reveal]");
     assert.strictEqual(section.length, 1, "section has data-reveal");

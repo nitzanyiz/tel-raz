@@ -16,9 +16,10 @@ test("menu order follows the pages' menu settings", () => {
 });
 test("phone button", () => {
   const $ = home("preview");
+  const site = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/content/site.json"), "utf8"));
   const btn = $(".phone-btn").first();
-  assert.strictEqual(btn.attr("href"), "tel:+97297601760");
-  assert.match(btn.text(), /09-7601760/);
+  assert.strictEqual(btn.attr("href"), `tel:${site.phoneDial}`);
+  assert.ok(btn.text().includes(site.phoneDisplay));
 });
 
 test("noindex only on preview", () => {
@@ -33,7 +34,8 @@ test("canonical", () => {
 test("json-ld", () => {
   const data = JSON.parse(home("prod")('script[type="application/ld+json"]').text());
   assert.strictEqual(data["@type"], "LocalBusiness");
-  assert.strictEqual(data.telephone, "+97297601760");
+  const site = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/content/site.json"), "utf8"));
+  assert.strictEqual(data.telephone, site.phoneDial);
 });
 
 test("empty settings hide elements", () => {
