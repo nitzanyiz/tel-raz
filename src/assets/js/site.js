@@ -10,14 +10,21 @@
     sections.forEach((s) => s.classList.add("is-in"));
     return;
   }
-  const reveal = (entries, observer) => entries.forEach((e) => {
+  const reveal = (entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add("is-in");
-    observer.unobserve(e.target);
+    [io, late, whole].forEach((o) => o.unobserve(e.target));
   });
   const io = new IntersectionObserver(reveal, { threshold: 0.25 });
   const late = new IntersectionObserver(reveal, { rootMargin: "0px 0px -25% 0px" });
-  sections.forEach((s) => (s.dataset.reveal === "late" ? late : io).observe(s));
+  // A "late" section that is already entirely on screen (e.g. in the bottom quarter of
+  // a tall screen on load) shows right away instead of waiting for a scroll.
+  const whole = new IntersectionObserver(reveal, { threshold: 1 });
+  sections.forEach((s) => {
+    if (s.dataset.reveal !== "late") return io.observe(s);
+    late.observe(s);
+    whole.observe(s);
+  });
 })();
 
 // Header behavior: desktop mega panels (hover / click / keyboard) and the
