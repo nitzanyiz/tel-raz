@@ -35,7 +35,7 @@ cat > "$PAGE" <<'HTML'
 <!doctype html><meta charset="utf-8"><pre id="o"></pre><script>
 const out = [];
 const ok = (name, cond) => out.push((cond ? "PASS " : "FAIL ") + name);
-const frame = (w, src = "/about/") => new Promise((r) => { const f = document.createElement("iframe"); f.width = w; f.height = 700; f.src = src; f.onload = () => r(f.contentWindow); document.body.append(f); });
+const frame = (w, src = "/about/", h = 700) => new Promise((r) => { const f = document.createElement("iframe"); f.width = w; f.height = h; f.src = src; f.onload = () => r(f.contentWindow); document.body.append(f); });
 const key = (doc, k) => doc.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
 (async () => {
   const m = await frame(390), d = m.document;
@@ -118,11 +118,32 @@ const key = (doc, k) => doc.dispatchEvent(new KeyboardEvent("keydown", { key: k,
   await new Promise((r) => setTimeout(r, 300));
   ok("breadcrumbs: clicking a crumb opens that page", bw.location.pathname === "/");
 
+  // Late entrance (checked below, outside the harness): where the first late grid starts.
+  const probe = await frame(1280, "/ipecs-cloud/");
+  await new Promise((r) => setTimeout(r, 300));
+  out.push("GRIDTOP " + Math.round(probe.document.querySelector('.ipc-grid[data-reveal="late"]').getBoundingClientRect().top + probe.scrollY));
+
   document.getElementById("o").textContent = "RESULT\n" + out.join("\n") + "\nEND";
 })();
 </script>
 HTML
 sleep 1
-RESULT=$("$CHROME" --headless --disable-gpu --virtual-time-budget=6000 --window-size=1400,900 --dump-dom "http://localhost:$PORT/__behavior.html" 2>/dev/null | sed -n '/RESULT/,/END/p' | grep -E "^(PASS|FAIL)")
+RAW=$("$CHROME" --headless --disable-gpu --virtual-time-budget=6000 --window-size=1400,900 --dump-dom "http://localhost:$PORT/__behavior.html" 2>/dev/null | sed -n '/RESULT/,/END/p')
+RESULT=$(grep -E "^(PASS|FAIL)" <<<"$RAW")
+
+# Late entrance, on the real page in a window of its own (inside an iframe, visibility is
+# measured against the outer window): the window is sized so the first late card grid starts
+# in the bottom quarter, only partly on screen. It must show right away - no empty gap under
+# its heading - while a late section below the screen still waits for the scroll.
+GRIDTOP=$(sed -n 's/^GRIDTOP //p' <<<"$RAW")
+H=$(( GRIDTOP * 10 / 9 ))
+DOM=$("$CHROME" --headless --disable-gpu --virtual-time-budget=3000 --window-size=1280,$H --dump-dom "http://localhost:$PORT/ipecs-cloud/" 2>/dev/null)
+RESULT+=$'\n'$(python3 -I -c '
+import re, sys
+late = re.findall(r"<[^>]*data-reveal=\"late\"[^>]*>", sys.stdin.read())
+ok = lambda name, cond: print(("PASS " if cond else "FAIL ") + name)
+ok("reveal: a late grid already partly on screen at load shows right away", bool(late) and "is-in" in late[0])
+ok("reveal: a late section below the screen still waits for the scroll", len(late) > 1 and "is-in" not in late[-1])
+' <<<"$DOM")
 echo "$RESULT"
 ! grep -q FAIL <<<"$RESULT"

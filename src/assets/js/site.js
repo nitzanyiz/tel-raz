@@ -20,10 +20,18 @@
   // A "late" section that is already entirely on screen (e.g. in the bottom quarter of
   // a tall screen on load) shows right away instead of waiting for a scroll.
   const whole = new IntersectionObserver(reveal, { threshold: 1 });
+  // A "late" section whose top is already on screen when the page opens (even partly, in
+  // the bottom quarter) shows right away too, so there's no empty gap under its heading.
+  // Only the first report counts - after that, "late" applies as the reader scrolls.
+  const atLoad = new IntersectionObserver((entries) => {
+    atLoad.disconnect();
+    reveal(entries);
+  });
   sections.forEach((s) => {
     if (s.dataset.reveal !== "late") return io.observe(s);
     late.observe(s);
     whole.observe(s);
+    atLoad.observe(s);
   });
 })();
 
