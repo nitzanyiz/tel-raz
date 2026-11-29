@@ -7,16 +7,16 @@ overview:
   image: /assets/uploads/Analytics.webp
   alt: דוחות IPECS Analytics
   facts:
-    - icon: routing
-      text: ניהול תורים וניתוב שיחות
-    - icon: people
-      text: בקרה על פעילות הנציגים
-    - icon: chart
-      text: דוחות ומסכי Wallboard
-    - icon: transcript
-      text: הקלטת שיחות ותמלול
-    - icon: whatsapp
-      text: WhatsApp לצד השיחות
+    - text: ניהול תורים וניתוב שיחות
+      icon: routing
+    - text: בקרה על פעילות הנציגים
+      icon: people
+    - text: דוחות ומסכי Wallboard
+      icon: chart
+    - text: הקלטת שיחות ותמלול
+      icon: transcript
+    - text: WhatsApp לצד השיחות
+      icon: whatsapp
 cta:
   title: יתרון כלכלי משמעותי
   text: קול סנטר מתקדם כחלק מהמרכזיה - בלי לרכוש מערכות חיצוניות נפרדות.
@@ -25,24 +25,24 @@ queues:
   heading: ניהול תורים ושיפור חוויית ההמתנה
   subtitle: מנגנונים לשיפור חוויית הלקוח ולייעול עבודת המוקד.
   cards:
-    - icon: clock
-      title: השמעת מיקום בתור
+    - title: השמעת מיקום בתור
       text: עדכון המתקשר לגבי מיקומו בתור ומצב ההמתנה - שקיפות ופחות חוסר ודאות.
-    - icon: phone
-      title: שיחה חוזרת (Callback)
+      icon: clock
+    - title: שיחה חוזרת (Callback)
       text: הלקוח מבקש שיחה חוזרת במקום להמתין על הקו.
-    - icon: mic
-      title: הודעות המתנה קוליות
+      icon: phone
+    - title: הודעות המתנה קוליות
       text: מידע על השירותים, שעות הפעילות ועדכונים בזמן ההמתנה.
-    - icon: routing
-      title: ניהול תורים
+      icon: mic
+    - title: ניהול תורים
       text: מעקב אחר שיחות ממתינות וניהול זרימת השיחות לנציגים.
-    - icon: sliders
-      title: רמות נציגים (Agent Priority)
+      icon: routing
+    - title: רמות נציגים (Agent Priority)
       text: חלוקת שיחות לפי רמות עדיפות ומדיניות השירות של הארגון.
-    - icon: people
-      title: ניהול נציגים ושלוחות
+      icon: sliders
+    - title: ניהול נציגים ושלוחות
       text: מעקב אחר פעילות הנציגים, זמינותם וביצועיהם.
+      icon: people
 highlights:
   heading: בקרה ותובנות על המוקד
   items:
@@ -74,34 +74,37 @@ reports:
   heading: דוחות מתקדמים וניתוח ביצועים
   subtitle: תמונה מפורטת על פעילות המוקד, איכות השירות ויעילות העבודה.
   cards:
-    - icon: people
-      title: דוחות שלוחות ונציגים
+    - title: דוחות שלוחות ונציגים
       text: פעילות השיחות והביצועים של כל שלוחה ונציג.
-    - icon: routing
-      title: דוחות תורים
+      icon: people
+    - title: דוחות תורים
       text: שיחות שנכנסו, נענו וננטשו, וזמני המתנה.
-    - icon: phone
-      title: דוחות שיחות
+      icon: routing
+    - title: דוחות שיחות
       text: שיחות נכנסות, יוצאות, שלא נענו ושננטשו.
-    - icon: trend
-      title: דוחות עומסים
+      icon: phone
+    - title: דוחות עומסים
       text: שעות ותקופות עמוסות - לתכנון כוח האדם.
-    - icon: mail
-      title: שליחת דוחות מתוזמנת
+      icon: trend
+    - title: שליחת דוחות מתוזמנת
       text: הפקה ושליחה אוטומטית בדוא״ל במועדים קבועים.
+      icon: mail
 partners:
   heading: פתרונות קול סנטר נוספים ואינטגרציות
   subtitle: פתרונות ייעודיים דרך שותפים עסקיים, לצרכים מורכבים ומתקדמים יותר.
   cards:
-    - icon: headset
-      title: אספייר (Aspire)
-      text: תהליכי שירות מתקדמים, ניהול שיחות ותורים ואינטגרציה ל-CRM.
-    - icon: link
-      title: קול טק (Call Tech)
-      text: שיחה חוזרת, ניהול תורים וחיבור למערכות הארגון.
+    - title: אספייר (Aspire)
+      text: היא חברת תוכנה ישראלית עם ניסיון של מעל שני עשורים המתמחה במערכות לניהול מוקדי שירות, מכירה ותפעול.
+      icon: headset
+    - title: קולטק (Call-Tech)
+      text: היא חברת תוכנה ישראלית מקבוצת תורמט, המתמחה בפיתוח, ייצור ותמיכה של מערכות לניהול מוקדים טלפוניים וחיבור למערכות הארגון.
+      icon: link
 contactForm: true
 menu:
   inMenu: false
+  parent: ''
+  order: null
+  title: ''
 seoTitle: ''
 seoDescription: פתרונות מוקד קול סנטר לעסקים - ניהול תורים, דוחות ושירות לקוחות.
 system: special
