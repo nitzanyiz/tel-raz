@@ -13,8 +13,8 @@ The content comes from three WhatsApp screenshots the owner placed in the repo r
 
 **Goals**
 - Three sections on the page, in this order:
-  1. ניתוח שיחות באמצעות iPECS Cloud – AI
-  2. בוט קולי חכם – שירות לקוחות אוטומטי מבוסס AI
+  1. ניתוח שיחות באמצעות iPECS Cloud - AI
+  2. בוט קולי חכם - שירות לקוחות אוטומטי מבוסס AI
   3. שירות זמין וחכם יותר (the benefits of the voice bot)
 - Each section: title, optional short line under it, the points as cards with icons (style "B"), and the section's animation beside them.
 - The editor can change all the text in the CMS: titles, short lines, card keywords, explanations and icons. They can also add, remove and reorder cards.
@@ -94,7 +94,7 @@ Plays in order, then fades and repeats:
   1. Customer, speaking: "חייבו אותי פעמיים על אותה חשבונית".
   2. Bot, speaking: "אני מעביר אותך לנציג מחלקת חשבונות, עם כל הפרטים".
   3. A small summary card pops up at the bot ("✦ סיכום להעברה · יוסי ל. · חשבונית 4471 · חויב פעמיים, מבקש זיכוי"). It travels along the line to the agent and disappears into them. The agent lights up.
-  4. Agent, speaking (green bubble): "שלום יוסי, אני רואה את החיוב הכפול – כבר מטפל בזיכוי".
+  4. Agent, speaking (green bubble): "שלום יוסי, אני רואה את החיוב הכפול - כבר מטפל בזיכוי".
   5. A green chip: "✓ בלי לחזור על הפרטים".
 - Hold, fade, repeat. Loop about 10s.
 
@@ -118,17 +118,17 @@ Plays in order, then fades and repeats:
 
 ### Content (from the screenshots)
 
-**Section 1 — ניתוח שיחות באמצעות iPECS Cloud – AI** (no short line)
+**Section 1 — ניתוח שיחות באמצעות iPECS Cloud - AI** (no short line)
 - תמלול: המרת הקלטות שיחה לטקסט מלא, המאפשר תיעוד וחיפוש מידע ללא צורך בהאזנה להקלטה. *(icon: transcript)*
 - סיכום: הפקת סיכומים אוטומטיים ותמציתיים הכוללים את עיקרי השיחה ונקודות חשובות להמשך טיפול. *(summary)*
-- ניתוח והבנה: ניתוח תוכן השיחה וזיהוי סנטימנט הלקוח – חיובי, ניטרלי או שלילי – להבנת חוויית השירות. *(sentiment)*
+- ניתוח והבנה: ניתוח תוכן השיחה וזיהוי סנטימנט הלקוח - חיובי, ניטרלי או שלילי - להבנת חוויית השירות. *(sentiment)*
 - תובנות ופעולות: זיהוי פעולות נדרשות והפקת תובנות המסייעות בשיפור תהליכי העבודה והשירות. *(insight)*
 - group heading **איתור מידע וייעול תהליכי עבודה**:
   - חיפוש לפי מילות מפתח: חיפוש מהיר לאיתור שיחות ונושאים ספציפיים מתוך תמלולי השיחות. *(search)*
   - סקירה מהירה: סקירת סיכומים ותמלולים במקום האזנה להקלטות מלאות, לחיסכון בזמן ולייעול תהליכי הבקרה. *(fast review)*
   - זמינות מכל מקום: גישה למידע, לתמלולים ולסיכומים מממשקי iPECS ONE ו־iPECS Analytics, בהתאם להרשאות ולתצורת המערכת. *(anywhere)*
 
-**Section 2 — בוט קולי חכם – שירות לקוחות אוטומטי מבוסס AI**, short line: משיחה לפעולה – באופן אוטומטי
+**Section 2 — בוט קולי חכם - שירות לקוחות אוטומטי מבוסס AI**, short line: משיחה לפעולה - באופן אוטומטי
 - עוזר קולי חכם: ניהול שיחות טבעיות עם לקוחות, הבנת בקשות ומתן מענה קולי חכם בזמן אמת. *(microphone)*
 - קביעת תורים: בדיקת זמינות ביומן, הצעת מועדים וקביעת תורים באופן אוטומטי. *(calendar)*
 - תשלומים וגבייה: ביצוע תהליכי תשלום וגבייה באמצעות חיבור למערכות סליקה תומכות. *(payment)*
@@ -141,7 +141,7 @@ Plays in order, then fades and repeats:
 
 The line "ההמלצה שלי: …" at the bottom of the third screenshot is the writer's layout advice, not page text. It is left out.
 
-**Page title and intro** *(Claude's call, the editor can change them)*: title stays "פתרונות ושירותי AI". New intro: "ניתוח שיחות חכם, בוט קולי שמטפל בלקוחות ושירות זמין מסביב לשעון – פתרונות AI שעובדים בשבילכם." SEO title: "פתרונות AI לעסקים – ניתוח שיחות ובוט קולי". SEO description updated to cover all three. The old body ("למה לתמלל שיחות?" and the `[למילוי…]` placeholder) is removed.
+**Page title and intro** *(Claude's call, the editor can change them)*: title stays "פתרונות ושירותי AI". New intro: "ניתוח שיחות חכם, בוט קולי שמטפל בלקוחות ושירות זמין מסביב לשעון - פתרונות AI שעובדים בשבילכם." SEO title: "פתרונות AI לעסקים - ניתוח שיחות ובוט קולי". SEO description updated to cover all three. The old body ("למה לתמלל שיחות?" and the `[למילוי…]` placeholder) is removed.
 
 ## 6. References
 

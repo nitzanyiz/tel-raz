@@ -41,7 +41,7 @@ menu:
   order: 3
   title: טלפוני IP מסדרה 1000i
 seoTitle: ''
-seoDescription: טלפוני IP מסדרה 1000i לעבודה עם מרכזיית ענן – איכות שמע גבוהה ותפעול פשוט.
+seoDescription: טלפוני IP מסדרה 1000i לעבודה עם מרכזיית ענן - איכות שמע גבוהה ותפעול פשוט.
 system: false
 sitemap: true
 ---

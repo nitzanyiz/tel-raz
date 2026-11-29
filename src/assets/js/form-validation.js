@@ -16,7 +16,7 @@
     phone: "נא להזין מספר טלפון תקין, למשל 050-1234567",
   };
 
-  // Israeli number: 9–10 digits starting with 0, or the same with a 972 / +972 prefix.
+  // Israeli number: 9-10 digits starting with 0, or the same with a 972 / +972 prefix.
   const phoneOk = (v) => /^(0\d{8,9}|972\d{8,9})$/.test(v.replace(/[\s\-().]/g, "").replace(/^\+/, ""));
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 

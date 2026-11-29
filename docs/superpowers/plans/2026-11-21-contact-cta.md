@@ -44,22 +44,22 @@
 - [ ] **Step 2: Run** `node --test tests/contact-form.test.js` — expect FAIL (module not found).
 - [ ] **Step 3: Implement** with the same UMD wrapper as `form-validation.js`; `encode` via `URLSearchParams`.
 - [ ] **Step 4: Run** the test — expect PASS.
-- [ ] **Step 5: Commit** `אתר: שליחת טופס יצירת הקשר ברקע – בסיס`.
+- [ ] **Step 5: Commit** `אתר: שליחת טופס יצירת הקשר ברקע - בסיס`.
 
-### Task 2: Markup – button, status line, entrance hooks, scripts
+### Task 2: Markup - button, status line, entrance hooks, scripts
 
 **Files:**
 - Modify: `src/_includes/partials/contact-form.njk`, `src/index.njk:64-71`, `src/_includes/layouts/contact.njk:16-19`, `src/_includes/layouts/content.njk:21-26`, `src/_includes/layouts/base.njk`
 - Test: `tests/forms.test.js`
 
 **Interfaces:**
-- Produces (used by Tasks 3–4): button `button.cta-btn` containing `span.cta-ico` (the `icons.icon("phone")` SVG), `span.cta-spin` (empty, `aria-hidden`), `span.cta-label` ("דברו איתנו"); inside the form, after the button, `p.form-error[hidden]` holding the failure copy (phone as `tel:` link) and an empty `p.form-status.visually-hidden[role=status]` for the success announcement (add a `.visually-hidden` utility to `site.css` if none exists); each of the three sections gets `data-reveal`, and its title / text / form wrapper get `class="reveal" style="--i:N"` (0,1,2; contact page: h2=0, form=1); `<head>` gets `<script>document.documentElement.classList.add("js")</script>` before the stylesheet; `contact-form.js` loaded `defer` after `form-validation.js`.
+- Produces (used by Tasks 3-4): button `button.cta-btn` containing `span.cta-ico` (the `icons.icon("phone")` SVG), `span.cta-spin` (empty, `aria-hidden`), `span.cta-label` ("דברו איתנו"); inside the form, after the button, `p.form-error[hidden]` holding the failure copy (phone as `tel:` link) and an empty `p.form-status.visually-hidden[role=status]` for the success announcement (add a `.visually-hidden` utility to `site.css` if none exists); each of the three sections gets `data-reveal`, and its title / text / form wrapper get `class="reveal" style="--i:N"` (0,1,2; contact page: h2=0, form=1); `<head>` gets `<script>document.documentElement.classList.add("js")</script>` before the stylesheet; `contact-form.js` loaded `defer` after `form-validation.js`.
 
 - [ ] **Step 1: Write failing tests** in `tests/forms.test.js`: on `/`, `/contact/` and one content page with the form, `form[name=contact] .cta-btn .cta-ico svg` exists, `.cta-label` text is "דברו איתנו", `.form-error a[href^="tel:"]` text is "09-7601760", `.form-status[role=status]` exists, the section has `[data-reveal]` with ≥ 2 `.reveal` children; base has the inline `js` class script and `script[src="/assets/js/contact-form.js"]`; service-call submit button has no `.cta-btn`. Keep the existing "דברו איתנו" assertion passing.
 - [ ] **Step 2: Run** `npm test` — expect the new tests FAIL.
 - [ ] **Step 3: Implement** the markup above.
 - [ ] **Step 4: Run** `npm test` — expect all PASS.
-- [ ] **Step 5: Commit** `אתר: כפתור יצירת קשר – סימון לצלצול, סטטוס שליחה וכניסה מדורגת`.
+- [ ] **Step 5: Commit** `אתר: כפתור יצירת קשר - סימון לצלצול, סטטוס שליחה וכניסה מדורגת`.
 
 ### Task 3: Ring + send behavior
 

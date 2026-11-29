@@ -35,7 +35,7 @@
 2. **Editor-uploaded files with Hebrew names, spaces or parentheses**: the download link must resolve. Pinned by the "every download href resolves to a file in `_site`" test (Task 5).
 3. **Empty settings** (address, WhatsApp, social links, remote URL, email): no empty `href`, no map iframe, no empty menu item. Pinned by the empty-settings fixture build tests (Tasks 3, 4, 7).
 4. **A menu group with no children** (for example, the only page under a header removed): it must not render an empty panel. Pinned by the `buildMenu` unit test (Task 3).
-5. **Mid-width desktop (900–1100px) and long Hebrew labels**: the mega panel and bar must not overflow horizontally. Pinned by the screenshot check at 1000px and 390px (Task 9).
+5. **Mid-width desktop (900-1100px) and long Hebrew labels**: the mega panel and bar must not overflow horizontally. Pinned by the screenshot check at 1000px and 390px (Task 9).
 
 ---
 

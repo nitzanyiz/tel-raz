@@ -1,4 +1,4 @@
-/* טלרז תקשורת מתקדמת – site styles. Colors come from the logo. */
+/* טלרז תקשורת מתקדמת - site styles. Colors come from the logo. */
 :root {
   --navy: #33394f;
   --navy-dark: #272c3f;
@@ -622,7 +622,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b4231
 /* the call line between avatars (its moving dot exists only while playing) */
 .ai-cast { position: relative; display: flex; justify-content: space-between; padding: 0 4%; }
 .ai-line { position: absolute; top: 28px; left: 18%; right: 18%; height: 2px; background: repeating-linear-gradient(90deg, rgb(68 107 164 / .35) 0 6px, transparent 6px 12px); }
-/* section 3: two segments, customer–bot (right) and bot–agent (left), each with its own dot, plus an
+/* section 3: two segments, customer-bot (right) and bot-agent (left), each with its own dot, plus an
    undrawn full-width line whose dot goes from the agent to the customer (behind the bot) */
 .ai-line--customer { left: 50%; }
 .ai-line--agent { right: 50%; }

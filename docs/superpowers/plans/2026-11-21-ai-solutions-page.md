@@ -74,7 +74,7 @@
             - { keyword: <string>, text: <string>, icon: <icon value> }
   contactForm: true
   menu: { inMenu: true, parent: advanced, order: 1, title: פתרונות שירותי AI }
-  seoTitle: פתרונות AI לעסקים – ניתוח שיחות ובוט קולי
+  seoTitle: פתרונות AI לעסקים - ניתוח שיחות ובוט קולי
   seoDescription: <one line covering analysis, voice bot, 24/7 service, ≤ 155 chars>
   ```
 - Icon values (the CMS select, and the names Task 3's icon macro must draw): `transcript, summary, sentiment, insight, search, review, devices, mic, calendar, payment, automation, clock24, routing, service, sparkle`. `sparkle` is the default.
@@ -82,7 +82,7 @@
 
 - [ ] **Step 1: Write the failing tests** in `tests/cms.test.js`:
   - `"the AI page has its own form, outside the generic page views"`: `special_pages` has one file entry for `src/pages/ai-solutions.md`. Its field names are exactly the front-matter keys of that file plus none extra (`system`, `sitemap` hidden). `sections` is a list with `allow_add: false`, `allow_remove: false`, `allow_reorder: false`. Each card's `icon` is a select whose option values equal the icon list above, with `default: sparkle`.
-  - `"AI page content matches the spec"`: 3 sections; titles in spec order; the section 2 tagline is `משיחה לפעולה – באופן אוטומטי`, the others are empty; card counts per section `[4+3, 4, 3]`; section 1's second group heading is `איתור מידע וייעול תהליכי עבודה`; every card has a non-empty keyword, text and a known icon.
+  - `"AI page content matches the spec"`: 3 sections; titles in spec order; the section 2 tagline is `משיחה לפעולה - באופן אוטומטי`, the others are empty; card counts per section `[4+3, 4, 3]`; section 1's second group heading is `איתור מידע וייעול תהליכי עבודה`; every card has a non-empty keyword, text and a known icon.
   - Update the existing tests: `"file collections match their JSON keys exactly"` skips non-`.json` files. `"every page carries explicit system and sitemap flags"` accepts `fm.system === "special"` for slugs in `SPECIAL_PAGES = ["ai-solutions"]`. `"every front-matter key is a field of the view that shows the page"` uses the `special_pages` file entry's fields for special pages.
 - [ ] **Step 2: Run** `node --test tests/cms.test.js`. Expected: FAIL.
 - [ ] **Step 3: Implement** the collection (Hebrew labels: כותרת העמוד, משפט פתיחה, אזורים, כותרת האזור, שורה קצרה, קבוצות, כותרת קבוצה (לא חובה), כרטיסים, מילת מפתח, הסבר, אייקון, plus the menu/SEO/contactForm fields copied from `pages`; icon option labels in Hebrew), and the front matter with the spec §5 text verbatim. Keep `menu.inMenu` explicit.
@@ -113,7 +113,7 @@
 - [ ] **Step 2: Run** `node --test tests/ai-solutions.test.js`. Expected: FAIL.
 - [ ] **Step 3: Implement** the data file, the layout, the contact partial, the icons and the CSS: a white card per section (`.prose` look), grid `1.1fr .9fr`, text first in DOM (RTL → right); cards as in mockup option B (`--bg` card, white icon chip with blue stroke, bold navy keyword, muted text); `@media (max-width: 820px)` single column; `@media (max-width: 520px)` one card per row. Since `ai-solutions.js` doesn't exist yet, create it as an empty IIFE stub so the build's script reference resolves.
 - [ ] **Step 4: Run** `npm test`. Expected: all pass.
-- [ ] **Step 5: Commit** `אתר: עמוד פתרונות AI – שלושה אזורים עם כרטיסים ואייקונים`.
+- [ ] **Step 5: Commit** `אתר: עמוד פתרונות AI - שלושה אזורים עם כרטיסים ואייקונים`.
 
 ### Task 4: The three animations as static finished frames
 
@@ -138,7 +138,7 @@
 - [ ] **Step 2: Run** `node --test tests/ai-solutions.test.js`. Expected: FAIL.
 - [ ] **Step 3: Implement** the partials and CSS, copying look and sizes from the mockups (bot icon swapped to sparkle on blue). Stage: `aspect-ratio: 1 / 1`, rounded, radial white-to-pale-blue gradient with the faint dot grid.
 - [ ] **Step 4: Run** `npm test`. Expected: all pass. Then open `/ai-solutions/` (`npm start`) and check the three finished frames look right at 1440 and 390.
-- [ ] **Step 5: Commit** `אתר: עמוד פתרונות AI – שלוש האנימציות (מסגרת סופית, ללא תנועה)`.
+- [ ] **Step 5: Commit** `אתר: עמוד פתרונות AI - שלוש האנימציות (מסגרת סופית, ללא תנועה)`.
 
 ### Task 5: Play the animations (loop on screen, pause off screen, reduced motion)
 
@@ -158,7 +158,7 @@
 - [ ] **Step 3: Implement** the script per the shape above.
 - [ ] **Step 4: Run** `npm test`. Expected: all pass.
 - [ ] **Step 5: Browser check with the `test-site` skill** (real browser; headless virtual time doesn't run timers reliably): at 1440 and 390 each animation plays in spec order and loops. Scroll a section off and back: it restarts from step 1 with no doubled bubbles. Do it quickly 5 times. Hidden tab, then back: it restarts. Emulate `prefers-reduced-motion: reduce`: finished frames, nothing moves. No console errors.
-- [ ] **Step 6: Commit** `אתר: עמוד פתרונות AI – הנפשה בלולאה רק כשהאזור על המסך`.
+- [ ] **Step 6: Commit** `אתר: עמוד פתרונות AI - הנפשה בלולאה רק כשהאזור על המסך`.
 
 ### Task 6: Documentation
 

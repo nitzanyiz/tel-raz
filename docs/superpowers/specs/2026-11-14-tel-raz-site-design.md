@@ -121,7 +121,7 @@ All page body texts start as **neutral Hebrew placeholder copy** (my call: gener
 
 | Page | Content |
 |---|---|
-| **Home** | Hero (`hero.png` with dark overlay, headline, sub-headline, two buttons: "צור קשר" → `/contact/` and a call button) · service tiles (6 cards linking to the 6 service pages) · "למה טלרז" (3–4 points with icons) · customer logos strip (editable list; **section hidden while empty**) · contact strip with the short contact form |
+| **Home** | Hero (`hero.png` with dark overlay, headline, sub-headline, two buttons: "צור קשר" → `/contact/` and a call button) · service tiles (6 cards linking to the 6 service pages) · "למה טלרז" (3-4 points with icons) · customer logos strip (editable list; **section hidden while empty**) · contact strip with the short contact form |
 | **Service/product pages** (6) | One shared layout: title, intro text, optional image, body text (Markdown), optional **list of models** (name, image, short description). Panasonic starts with models NS1000, NS500, HT32 and "טלפונים"; Grandstream with "טלפונים". Bottom CTA: "רוצים לשמוע עוד?" + the short contact form. |
 | **עלינו** | Title, Markdown body, optional image. |
 | **מדריכים** | Flat list of downloads (title, description, file-type badge), like the current site. |

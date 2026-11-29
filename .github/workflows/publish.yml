@@ -1,4 +1,4 @@
-# "פרסום האתר" – publishes the preview (master) to the live site.
+# "פרסום האתר" - publishes the preview (master) to the live site.
 # Run manually from GitHub: Actions → פרסום האתר → Run workflow.
 # It fast-forwards the production branch to master; Netlify then deploys it.
 # If production has commits master doesn't, the push fails instead of overwriting.

@@ -1,4 +1,4 @@
-# Contact form CTA – design
+# Contact form CTA - design
 
 **Status:** chosen by the client from the `/cta-demo/` page (2026-11-21); implemented 2026-11-21.
 

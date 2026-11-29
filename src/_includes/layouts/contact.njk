@@ -20,6 +20,6 @@ wide: true
   </div>
 </div>
 {%- if site.address | filled %}
-<iframe class="map" title="מפה – {{ site.address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+<iframe class="map" title="מפה - {{ site.address }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
   src="https://www.google.com/maps?q={{ site.address | urlencode }}&output=embed"></iframe>
 {%- endif %}

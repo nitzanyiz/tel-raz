@@ -55,7 +55,7 @@ Load the pinned Sveltia (0.262.4) in local mode on a scratch copy of `config.yml
 - **(a)** without filters, use two folders (`pages/` and `pages/system/`) and limit the dropdown to content pages plus a fixed list of the three linkable system pages;
 - **(b)** without the hidden collection, use the same fallback as (a).
 
-Record the outcome; Tasks 2–4 follow it.
+Record the outcome; Tasks 2-4 follow it.
 
 ### Task 2: Flat pages, routing and link resolution
 **Files:**
@@ -165,7 +165,7 @@ Record the outcome; Tasks 2–4 follow it.
   - rule 6 in section 5 changes to "אי אפשר למחוק עמודי מערכת; כתובת עמוד נקבעת ביצירה";
   - the glossary gains "כתובת עמוד" and "עמודי מערכת";
   - the fill-in checklist uses the new paths;
-  - a "0. התחלה – פעם ראשונה" section (GitHub account, accepting the invite, private email, authorize the app) and the temporary admin address, both agreed earlier.
+  - a "0. התחלה - פעם ראשונה" section (GitHub account, accepting the invite, private email, authorize the app) and the temporary admin address, both agreed earlier.
 - **`docs/developer-setup.md`:** the new structure, the build checks, how to rename an address (rename the file and add a `_redirects` line), and how to enable header editing later.
 - **`.claude/skills/add-page/SKILL.md`:** rewrite for the flat structure. The developer usually lets the editor do it now; the skill covers system pages and headers.
 - **Final:** `npm test`, behavior-check, screens and the overflow check; a fresh whole-branch review; push to `master`; verify on the preview.

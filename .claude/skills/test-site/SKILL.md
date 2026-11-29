@@ -14,7 +14,7 @@ Every change is verified at the level the user experiences it: **built HTML → 
 | 1 | Built site | `npm test` (node:test + cheerio over real builds) | markup, routes, forms, SEO, menu, CMS-config/content consistency |
 | 2 | Behavior | `bash scripts/behavior-check.sh <port>` (headless Chrome, throwaway copy with a fixture gallery page) | menu hover/keyboard/mobile, gallery, full screen, card links |
 | 3 | Visual | `bash scripts/screens.sh` → `.tmp-builds/screens/*.png`, **look at them** (they show only the *real* content; a feature no page uses yet needs layer 4 with temporary content) | layout, overflow, 390/1000/1280px |
-| 4 | Real browser | Playwright MCP against `npx eleventy --serve --port=8080` | hover, timing, swipe, anything 2–3 can't drive |
+| 4 | Real browser | Playwright MCP against `npx eleventy --serve --port=8080` | hover, timing, swipe, anything 2-3 can't drive |
 | 5 | **CMS** | **CMS lab** (below) | what the editor can do and what a save writes |
 | 6 | Preview | push to `master` → `https://master--tel-raz.netlify.app` (curl / Playwright) | the real Netlify build |
 

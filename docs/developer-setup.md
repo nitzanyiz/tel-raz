@@ -1,4 +1,4 @@
-# Developer setup – tel-raz.com
+# Developer setup - tel-raz.com
 
 The editor's guide is [`מדריך-ניהול-האתר.md`](./מדריך-ניהול-האתר.md). This doc covers everything technical.
 Design: [`superpowers/specs/2026-11-14-tel-raz-site-design.md`](./superpowers/specs/2026-11-14-tel-raz-site-design.md).

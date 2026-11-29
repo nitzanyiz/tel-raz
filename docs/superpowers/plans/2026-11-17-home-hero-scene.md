@@ -22,7 +22,7 @@
 
 ## Review Focus
 
-1. Medium desktop widths (1024–1280px): an object box intersecting the text block. Expected: no overlap at any width (test in Task 3, browser check in Task 4).
+1. Medium desktop widths (1024-1280px): an object box intersecting the text block. Expected: no overlap at any width (test in Task 3, browser check in Task 4).
 2. Tablet in landscape with a wide screen (touch, desktop layout): expected floating, no reactions.
 3. Hero scrolled off-screen / tab hidden: the rAF loop must stop (Task 2 browser check: frame counter stops).
 4. Editor enters a very long heroTitle/subtitle: the text block grows; objects still keep clear (layout reads the live text rect, Task 2).
@@ -80,7 +80,7 @@
 - [ ] **Step 1: Browser check** at 1440, 1280, 1024, 800 (mouse) and 390×844 (touch emulation): for every `.obj`, its bounding rect does not intersect `.hero-text`'s rect; no object is more than half outside the hero.
 - [ ] **Step 2: Fix positions/sizes** in `hero-scene.js` until Step 1 passes at all widths.
 - [ ] **Step 3: Run** `npm test` and `scripts/screens.sh`; review the home screenshots.
-- [ ] **Step 4: Commit** `אתר: סצנת עמוד הבית – פריסה בכל הרוחבים`.
+- [ ] **Step 4: Commit** `אתר: סצנת עמוד הבית - פריסה בכל הרוחבים`.
 
 ### Task 4: Remove the demo pages and show the owner locally
 
