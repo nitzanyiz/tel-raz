@@ -129,10 +129,11 @@ test("entrance animations: highlights and card grids reveal late, cards stagger"
   }
 });
 
-test("site.js reveals data-reveal=\"late\" sections once their top is well inside the screen", () => {
+test("site.js reveals data-reveal=\"late\" sections once their top is well inside the screen, or once they're entirely on screen", () => {
   const js = fs.readFileSync(path.join(ROOT, "src/assets/js/site.js"), "utf8");
-  assert.match(js, /reveal === "late"/);
+  assert.match(js, /reveal !== "late"/);
   assert.match(js, /rootMargin: "0px 0px -25% 0px"/);
+  assert.match(js, /threshold: 1 \}/); // a late section already in the bottom quarter of a tall screen
 });
 
 test("editor mistakes don't break the page", () => {
