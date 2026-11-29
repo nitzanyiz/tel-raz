@@ -171,6 +171,9 @@ partners:
 
 **Files:** `git mv src/pages/call-center-new.md src/pages/call-center.md` (replacing the old one), `call-center-new.11tydata.json` → `call-center.11tydata.json`; `src/admin/config.yml` (file path, label `פתרונות קול סנטר`); `tests/call-center.test.js` (`SLUG`), `tests/cms.test.js` (`SPECIAL_PAGES`), `tests/pages.test.js` (`ROUTES`).
 
+- [ ] **Step 0:** `git grep -n call-center-new` and handle every hit: `tests/cms.test.js` (`SPECIAL_PAGES` and `const CC`), `tests/call-center.test.js` (`SLUG`; delete the "preview address" test), `tests/pages.test.js` (`ROUTES`), config.yml comments, `.claude/skills/add-page/SKILL.md`.
+- [ ] **Step 0b:** in the `call-center` form set `{ name: sitemap, widget: hidden, default: true }` (it is `false` during the preview) - otherwise a save could drop the live page from the sitemap and the link dropdowns. Add a cms test: each special form's hidden `sitemap` default equals its page's front-matter `sitemap`.
+- [ ] **Step 0c:** docs: `docs/developer-setup.md` (special pages list; blocks live in `partials/ipc-blocks.njk`, styles tiles/cards/compact) and the editor guide `docs/מדריך-ניהול-האתר.md` (a section for the call-center form; drop `call-center` from the "pages without a picture" list).
 - [ ] **Step 1:** Do the renames; restore the old page's `menu` block (`inMenu: true, parent: advanced, order: 2, title: פתרונות קול סנטר`) and `sitemap: true`; fold in any text edits made during review.
 - [ ] **Step 2:** `npm test` + behavior check; /call-center/ shows the new design and is in the menu; /call-center-new/ no longer exists (no redirect - master is not production).
 - [ ] **Step 3: Commit** - `אתר: עמוד קול סנטר בעיצוב החדש במקום הישן`; push with the owner's OK.
