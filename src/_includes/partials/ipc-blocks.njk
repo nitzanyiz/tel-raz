@@ -1,8 +1,8 @@
 {#- Building blocks of the card-style pages (layouts/ipecs-cloud.njk, layouts/call-center.njk).
     Import with context ({% import "partials/ipc-blocks.njk" as ipc with context %}):
     linked cards resolve page links against collections.all. Each block renders nothing
-    when it has nothing to show. Card grids start rising in just before they come into
-    view ([data-reveal="early"]); highlights once well inside it ([data-reveal="late"]),
+    when it has nothing to show. Card grids rise in the moment they come into view
+    ([data-reveal="early"]); highlights once well inside it ([data-reveal="late"]),
     see assets/js/site.js. -#}
 {%- import "partials/icons.njk" as icons -%}
 

@@ -147,9 +147,10 @@ ok = lambda name, cond: print(("PASS " if cond else "FAIL ") + name)
 '"$2"
 }
 GRIDTOP=$(sed -n 's/^GRIDTOP //p' <<<"$RAW"); SPOTTOP=$(sed -n 's/^SPOTTOP //p' <<<"$RAW"); UI=$(sed -n 's/^CHROMEUI //p' <<<"$RAW")
-# A card grid whose top is still just below the screen (60px) has already started, so the
-# cards are there when the reader scrolls to them - no empty gap under the heading.
-RESULT+=$'\n'$(reveal_check $(( GRIDTOP - 60 + UI )) 'ok("reveal: a card grid just below the screen starts before its top shows", bool(early) and "is-in" in early[0])')
+# A card grid starts the moment its top enters the screen: 20px in, it has started (no empty
+# gap under the heading); 60px below the screen, it hasn't (the motion would be over unseen).
+RESULT+=$'\n'$(reveal_check $(( GRIDTOP + 20 + UI )) 'ok("reveal: a card grid starts as soon as its top enters the screen", bool(early) and "is-in" in early[0])')
+RESULT+=$'\n'$(reveal_check $(( GRIDTOP - 60 + UI )) 'ok("reveal: a card grid below the screen hasn\x27t started yet", bool(early) and "is-in" not in early[0])')
 # A picture block whose top is in the bottom quarter when the page opens (only partly on
 # screen) shows right away, while one below the screen still waits for the scroll.
 RESULT+=$'\n'$(reveal_check $(( SPOTTOP * 10 / 9 + UI )) 'ok("reveal: a late section already partly on screen at load shows right away", bool(late) and "is-in" in late[0])
