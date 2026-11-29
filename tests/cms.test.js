@@ -66,7 +66,7 @@ test("every page with menu settings states inMenu explicitly", () => {
 const col = (name) => config.collections.find((c) => c.name === name);
 const SYSTEM_PAGES = ["404", "accessibility", "contact", "guides", "privacy", "service-call", "thanks"];
 // Pages with their own form (a files entry in special_pages), kept out of both folder views.
-const SPECIAL_PAGES = ["ai-solutions", "ipecs-cloud"];
+const SPECIAL_PAGES = ["ai-solutions", "ipecs-cloud", "call-center-new"];
 const specialEntry = (slug) => col("special_pages").files.find((f) => f.file === `src/pages/${slug}.md`);
 const pageFiles = () => fs.readdirSync(path.join(ROOT, "src/pages")).filter((f) => f.endsWith(".md"));
 const pageFm = (file) => YAML.parse(fs.readFileSync(path.join(ROOT, "src/pages", file), "utf8").match(/^---\n([\s\S]*?)\n---/)[1]);
@@ -234,6 +234,54 @@ test("IPECS Cloud content has the shape the template expects", () => {
   for (const key of ["audience", "features", "security"]) {
     assert.ok(Array.isArray(fm[key].cards), `${key}: cards`);
     for (const c of fm[key].cards) assert.ok(c.title && c.text, `${key}: card title and text`);
+  }
+  assert.ok(fm.cta.title && fm.cta.button, "quote strip");
+  for (const it of fm.highlights.items) {
+    assert.ok(it.title && it.text && it.image && it.alt, `highlight ${it.title}: title, text, image, alt`);
+    assert.ok(Array.isArray(it.points ?? []), `highlight ${it.title}: points`);
+  }
+});
+
+
+// ---- the new call-center page (preview address until it replaces /call-center/): its own form
+const CC = "call-center-new";
+const CC_CARDS = ["queues", "reports", "partners"];
+test("the call-center page has its own form with fixed sections", () => {
+  const entry = specialEntry(CC);
+  assert.ok(entry, `entry for src/pages/${CC}.md`);
+  assert.strictEqual(entry.format, "frontmatter");
+  assert.deepStrictEqual(fieldNames(entry.fields), frontMatterKeys(path.join(ROOT, `src/pages/${CC}.md`)).sort());
+  for (const name of ["system", "sitemap"]) assert.strictEqual(sub(entry.fields, name).widget, "hidden", name);
+  for (const name of ["overview", "cta", "highlights", ...CC_CARDS]) assert.strictEqual(sub(entry.fields, name).widget, "object", name);
+  const iconsNjk = fs.readFileSync(path.join(ROOT, "src/_includes/partials/icons.njk"), "utf8");
+  const iconFields = [sub(sub(entry.fields, "overview").fields, "facts"), ...CC_CARDS.map((n) => sub(sub(entry.fields, n).fields, "cards"))]
+    .map((list) => sub(list.fields, "icon"));
+  for (const icon of iconFields) {
+    assert.strictEqual(icon.widget, "select");
+    for (const o of icon.options) assert.ok(o.value === "sparkle" || iconsNjk.includes(`name == "${o.value}"`), `icon ${o.value}`);
+  }
+  for (const n of CC_CARDS) assert.strictEqual(sub(sub(sub(entry.fields, n).fields, "cards").fields, "link"), undefined, `${n}: no link field`);
+  assert.strictEqual(sub(sub(sub(entry.fields, "highlights").fields, "items").fields, "image").widget, "image");
+  assert.notStrictEqual(pageFm(`${CC}.md`).system, col("pages").filter.value);
+  assert.notStrictEqual(pageFm(`${CC}.md`).system, col("system_pages").filter.value);
+});
+
+// Checks only what the template needs; wording and counts are editable.
+test("call-center content has the shape the template expects, with icons the form offers", () => {
+  const fm = pageFm(`${CC}.md`), entry = specialEntry(CC);
+  const offered = (section, list) => sub(sub(sub(entry.fields, section).fields, list).fields, "icon").options.map((o) => o.value);
+  assert.ok(fm.overview && fm.overview.heading && fm.overview.text, "overview");
+  for (const f of fm.overview.facts || []) {
+    assert.ok(f.text, "fact text");
+    assert.ok(offered("overview", "facts").includes(f.icon), `fact icon ${f.icon} is a form option`);
+  }
+  if (fm.overview.image) assert.ok(fm.overview.alt, "overview picture needs a description");
+  for (const key of CC_CARDS) {
+    assert.ok(Array.isArray(fm[key].cards), `${key}: cards`);
+    for (const c of fm[key].cards) {
+      assert.ok(c.title && c.text, `${key}: card title and text`);
+      assert.ok(offered(key, "cards").includes(c.icon), `${key}: icon ${c.icon} is a form option`);
+    }
   }
   assert.ok(fm.cta.title && fm.cta.button, "quote strip");
   for (const it of fm.highlights.items) {
