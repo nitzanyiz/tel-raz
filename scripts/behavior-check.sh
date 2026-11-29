@@ -125,6 +125,11 @@ const key = (doc, k) => doc.dispatchEvent(new KeyboardEvent("keydown", { key: k,
   const pageTop = (sel) => Math.round(probe.document.querySelector(sel).getBoundingClientRect().top + probe.scrollY);
   out.push("GRIDTOP " + pageTop('.ipc-grid[data-reveal="early"]'));
   out.push("SPOTTOP " + pageTop('.ipc-spot[data-reveal="late"]'));
+  // Card grids wait a moment after they enter the screen, then rise in one by one.
+  const cards = [...probe.document.querySelectorAll('.ipc-grid[data-reveal="early"] .ipc-card')];
+  const delay = (c) => parseFloat(probe.getComputedStyle(c).transitionDelay) * 1000;
+  ok("reveal: card grids start after a short delay", cards.length > 1 && delay(cards[0]) >= 150);
+  ok("reveal: cards still rise in one after another", cards.length > 1 && delay(cards[1]) > delay(cards[0]));
   out.push("CHROMEUI " + (900 - window.innerHeight)); // the window is 900 tall (--window-size); the page gets less
 
   document.getElementById("o").textContent = "RESULT\n" + out.join("\n") + "\nEND";

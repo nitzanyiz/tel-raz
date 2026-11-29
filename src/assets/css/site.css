@@ -418,6 +418,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b4231
   transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 90ms);
 }
 .js [data-reveal].is-in .reveal { opacity: 1; transform: none; }
+/* Card grids start the moment they enter the screen, then wait a beat before rising in. */
+.js [data-reveal="early"] .reveal { transition-delay: calc(200ms + var(--i, 0) * 90ms); }
 @media print { .js [data-reveal] .reveal { opacity: 1; transform: none; } }
 
 /* ---------- Downloads ---------- */
