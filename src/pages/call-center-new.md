@@ -13,6 +13,8 @@ overview:
       text: בקרה על פעילות הנציגים
     - icon: chart
       text: דוחות ומסכי Wallboard
+    - icon: transcript
+      text: הקלטת שיחות ותמלול
     - icon: whatsapp
       text: WhatsApp לצד השיחות
 cta:
