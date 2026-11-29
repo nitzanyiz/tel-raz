@@ -2,6 +2,9 @@
 // quarter of the section is in view. data-reveal="late" waits until the section's
 // top is a quarter of the way up the screen, so the motion isn't over before the
 // reader gets there (and works for sections taller than the screen).
+// data-reveal="early" (card grids) starts just before the section's top reaches the
+// bottom of the screen, so the cards are already rising in when the reader gets there,
+// never an empty gap under the heading.
 // First in this file, so an error in a later block can't leave the sections hidden.
 (function () {
   window.revealReady = true; // see the inline script in base.njk
@@ -13,13 +16,14 @@
   const reveal = (entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add("is-in");
-    [io, late, whole].forEach((o) => o.unobserve(e.target));
+    [io, late, whole, early].forEach((o) => o.unobserve(e.target));
   });
   const io = new IntersectionObserver(reveal, { threshold: 0.25 });
   const late = new IntersectionObserver(reveal, { rootMargin: "0px 0px -25% 0px" });
   // A "late" section that is already entirely on screen (e.g. in the bottom quarter of
   // a tall screen on load) shows right away instead of waiting for a scroll.
   const whole = new IntersectionObserver(reveal, { threshold: 1 });
+  const early = new IntersectionObserver(reveal, { rootMargin: "0px 0px 15% 0px" });
   // A "late" section whose top is already on screen when the page opens (even partly, in
   // the bottom quarter) shows right away too, so there's no empty gap under its heading.
   // Only the first report counts - after that, "late" applies as the reader scrolls.
@@ -28,6 +32,7 @@
     reveal(entries);
   });
   sections.forEach((s) => {
+    if (s.dataset.reveal === "early") return early.observe(s);
     if (s.dataset.reveal !== "late") return io.observe(s);
     late.observe(s);
     whole.observe(s);

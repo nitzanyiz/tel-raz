@@ -120,7 +120,7 @@ test("a feature card with a page link shows it; others have no link", () => {
   });
 });
 
-test("entrance animations: highlights and card grids reveal late, cards stagger", () => {
+test("entrance animations: highlights reveal late, card grids early, cards stagger", () => {
   const $ = page();
   $(".ipc-spot").each((_, e) => {
     assert.strictEqual($(e).attr("data-reveal"), "late");
@@ -128,7 +128,7 @@ test("entrance animations: highlights and card grids reveal late, cards stagger"
   });
   for (const key of ["audience", "features"]) {
     const grid = $(`[data-section="${key}"] .ipc-grid`);
-    assert.strictEqual(grid.attr("data-reveal"), "late", key);
+    assert.strictEqual(grid.attr("data-reveal"), "early", key);
     grid.find(".ipc-card").each((i, c) => {
       assert.ok($(c).hasClass("reveal"), `${key} card ${i}`);
       assert.strictEqual($(c).attr("style"), `--i:${i}`);

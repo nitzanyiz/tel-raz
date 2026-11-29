@@ -112,7 +112,7 @@ test("entrance animations: queues and partners cards rise in one by one; reports
   const $ = page();
   for (const key of ["queues", "partners"]) {
     const grid = $(`[data-section="${key}"] .ipc-grid`);
-    assert.strictEqual(grid.attr("data-reveal"), "late", key);
+    assert.strictEqual(grid.attr("data-reveal"), "early", key);
     grid.find(".ipc-card").each((i, c) => {
       assert.ok($(c).hasClass("reveal"), `${key} card ${i}`);
       assert.strictEqual($(c).attr("style"), `--i:${i}`);

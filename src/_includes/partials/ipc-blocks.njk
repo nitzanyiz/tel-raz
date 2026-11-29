@@ -1,8 +1,9 @@
 {#- Building blocks of the card-style pages (layouts/ipecs-cloud.njk, layouts/call-center.njk).
     Import with context ({% import "partials/ipc-blocks.njk" as ipc with context %}):
     linked cards resolve page links against collections.all. Each block renders nothing
-    when it has nothing to show. Highlights and card grids rise in as they come into
-    view ([data-reveal="late"], assets/js/site.js). -#}
+    when it has nothing to show. Card grids start rising in just before they come into
+    view ([data-reveal="early"]); highlights once well inside it ([data-reveal="late"]),
+    see assets/js/site.js. -#}
 {%- import "partials/icons.njk" as icons -%}
 
 {#- Overview: heading, text, optional picture (text full width without it), short facts. -#}
@@ -35,7 +36,7 @@
 <section class="ipc-section" data-section="{{ key }}">
   {%- if sec.heading | filled %}<h2 class="ipc-h2">{{ sec.heading }}</h2>{% endif %}
   {%- if sec.subtitle | filled %}<p class="ipc-sub">{{ sec.subtitle }}</p>{% endif %}
-  <div class="ipc-grid ipc-grid--{{ style }}"{% if reveal %} data-reveal="late"{% endif %}>
+  <div class="ipc-grid ipc-grid--{{ style }}"{% if reveal %} data-reveal="early"{% endif %}>
     {%- for c in sec.cards %}
     {%- set url = (c.link | pageUrl(collections.all)) if linked else "" %}
     <div class="ipc-card{% if reveal %} reveal{% endif %}"{% if reveal %} style="--i:{{ loop.index0 }}"{% endif %}>
