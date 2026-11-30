@@ -51,7 +51,7 @@ queues:
       icon: cursor
     - title: סרגל נציג
       text: סרגל נציג המאפשר שליטה וניהול של פעילות הנציג, לרבות כניסה ויציאה מתורים, בחירת הפסקות, יומן השיחות ועוד...
-      icon: routing
+      icon: devices
 highlights:
   heading: בקרה ותובנות על המוקד
   items:
