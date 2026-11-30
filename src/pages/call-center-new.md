@@ -63,7 +63,7 @@ highlights:
       points:
         - בקרת איכות השירות
         - הדרכת נציגים
-      image: /assets/uploads/AI2.webp
+      image: /assets/uploads/AI2-1.webp
       alt: תמלול שיחה
     - tag: רב-ערוצי
       title: WhatsApp במערך השירות
