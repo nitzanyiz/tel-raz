@@ -1,4 +1,8 @@
-{%- set pageTitle = (seoTitle or title) + " | " + site.name if (title and page.url != "/") else site.name -%}
+{%- if page.url == "/" -%}
+{%- set pageTitle = home.seoTitle if (home.seoTitle | filled) else site.name -%}
+{%- else -%}
+{%- set pageTitle = (seoTitle or title) + " | " + site.name if title else site.name -%}
+{%- endif -%}
 {%- set pageDescription = seoDescription or site.seoDescription -%}
 {%- set canonical = site.url + page.url -%}
 <title>{{ pageTitle }}</title>

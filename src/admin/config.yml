@@ -44,7 +44,10 @@ collections:
         file: src/content/site.json
         fields:
           - { name: name, label: שם החברה, widget: string }
+          - { name: logoText, label: "השם כפי שכתוב בלוגו (למשל טלרז). משמש לתיאור הלוגו ולגוגל", widget: string, required: false }
+          - { name: alternateNames, label: "שמות נוספים של החברה, שגוגל ידע שהם אותו עסק (כתיב אחר, באנגלית)", label_singular: שם, widget: list, required: false }
           - { name: url, widget: hidden }
+          - { name: googleProfile, label: "קישור לפרופיל העסק ב-Google Maps (שיתוף > העתקת הקישור)", widget: string, required: false, pattern: ['^$|^https://\S+$', 'כתובת מלאה שמתחילה ב-https://'] }
           - { name: phoneDisplay, label: "טלפון (כפי שמוצג באתר, למשל 09-7601760)", widget: string }
           - { name: phoneDial, label: "טלפון לחיוג (בפורמט בינלאומי, למשל ‎+97297601760)", widget: string, pattern: ['^\+972\d{8,9}$', 'מתחיל ב-‎+972 ואחריו ספרות בלבד, בלי 0 ובלי מקפים'] }
           - { name: whatsapp, label: "מספר וואטסאפ (ספרות בלבד, עם 972 ובלי 0 בהתחלה, למשל 97297601760). ריק = הכפתור לא יוצג", widget: string, required: false, pattern: ['^$|^972\d{8,9}$', 'ספרות בלבד: 972 ואחריו המספר בלי ה-0 (למשל 97297601760)'] }
@@ -93,6 +96,7 @@ collections:
         label: דף הבית
         file: src/content/home.json
         fields:
+          - { name: seoTitle, label: "כותרת דף הבית בגוגל ובלשונית הדפדפן (ריק = שם החברה)", widget: string, required: false }
           - { name: heroTitle, label: כותרת ראשית, widget: string }
           - { name: heroSubtitle, label: משפט משנה, widget: text }
           - { name: heroCtaContact, label: "טקסט כפתור 'צור קשר'", widget: string }

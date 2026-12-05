@@ -36,6 +36,31 @@ test("json-ld", () => {
   assert.strictEqual(data["@type"], "LocalBusiness");
   const site = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/content/site.json"), "utf8"));
   assert.strictEqual(data.telephone, site.phoneDial);
+  assert.deepStrictEqual(data.alternateName, [site.logoText, ...site.alternateNames]);
+  assert.strictEqual(data.address["@type"], "PostalAddress");
+  assert.strictEqual(data.address.addressCountry, "IL");
+  assert.strictEqual(`${data.address.streetAddress}, ${data.address.addressLocality}`, site.address);
+  assert.strictEqual(data.openingHours, undefined);
+  assert.ok(data.sameAs.includes(site.googleProfile));
+});
+
+test("json-ld leaves out unfilled names, address and profile links", () => {
+  const data = JSON.parse(home("empty")('script[type="application/ld+json"]').text());
+  for (const key of ["alternateName", "address", "sameAs", "openingHours"]) assert.strictEqual(data[key], undefined, key);
+});
+
+test("home title comes from the home page's SEO title", () => {
+  const homeData = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/content/home.json"), "utf8"));
+  assert.strictEqual(home("prod")("title").text(), homeData.seoTitle);
+});
+
+test("logo alt names both the logo's wording and the company name", () => {
+  const site = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../src/content/site.json"), "utf8"));
+  const $ = home("prod");
+  $('img[src="/assets/img/logo.png"]').each((_, el) => {
+    const alt = $(el).attr("alt");
+    assert.ok(alt.includes(site.logoText) && alt.includes(site.name), alt);
+  });
 });
 
 test("empty settings hide elements", () => {

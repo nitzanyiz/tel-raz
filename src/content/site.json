@@ -1,6 +1,12 @@
 {
   "name": "טל רז תקשורת",
+  "logoText": "טלרז",
+  "alternateNames": [
+    "טלרז תקשורת",
+    "Tel Raz Communication"
+  ],
   "url": "https://tel-raz.com",
+  "googleProfile": "https://maps.google.com/?cid=11049899531919252003",
   "phoneDisplay": "09-7601760",
   "phoneDial": "+97297601760",
   "whatsapp": "97297601760",

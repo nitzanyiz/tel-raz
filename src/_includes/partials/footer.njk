@@ -2,7 +2,7 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-about">
-      <img class="footer-logo" src="/assets/img/logo.png" alt="{{ site.name }}" width="180" height="44" loading="lazy">
+      <img class="footer-logo" src="/assets/img/logo.png" alt="{{ site.logoText + " - " + site.name if (site.logoText | filled) else site.name }}" width="180" height="44" loading="lazy">
       {%- if site.footerAbout | filled %}<p>{{ site.footerAbout }}</p>{% endif %}
       {%- set socials = [["facebook", "פייסבוק"], ["instagram", "אינסטגרם"], ["linkedin", "לינקדאין"], ["youtube", "יוטיוב"]] %}
       <ul class="social">
