@@ -270,7 +270,7 @@ collections:
       - { name: imageAlt, widget: hidden }
 
   # Pages with a form of their own (src/pages/ai-solutions.md, src/pages/ipecs-cloud.md,
-  # src/pages/call-center-new.md).
+  # src/pages/call-center.md).
   # Their front matter has system: special, so neither folder view above shows them
   # (saving through those generic forms would drop their sections).
   - name: special_pages
@@ -529,12 +529,12 @@ collections:
           - { name: system, widget: hidden, default: special }
           - { name: sitemap, widget: hidden, default: true }
 
-      # Call-center page, new design (src/pages/call-center-new.md, layouts/call-center.njk):
-      # preview address until it replaces /call-center/. Fixed sections in a fixed order
+      # Call-center page (src/pages/call-center.md, layouts/call-center.njk):
+      # fixed sections in a fixed order
       # (objects, so they can't be removed or moved); the cards inside are editable.
       - name: call-center
-        label: "פתרונות קול סנטר (עיצוב חדש)"
-        file: src/pages/call-center-new.md
+        label: "פתרונות קול סנטר"
+        file: src/pages/call-center.md
         format: frontmatter
         fields:
           - { name: title, label: כותרת העמוד, widget: string }
@@ -668,7 +668,7 @@ collections:
           - { name: seoTitle, label: "כותרת לגוגל (לא חובה)", widget: string, required: false }
           - { name: seoDescription, label: "תיאור לגוגל (עד כ-155 תווים)", widget: text, required: false }
           - { name: system, widget: hidden, default: special }
-          - { name: sitemap, widget: hidden, default: false }
+          - { name: sitemap, widget: hidden, default: true }
 
   - name: all_pages
     label: כל העמודים

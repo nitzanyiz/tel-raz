@@ -66,7 +66,7 @@ test("every page with menu settings states inMenu explicitly", () => {
 const col = (name) => config.collections.find((c) => c.name === name);
 const SYSTEM_PAGES = ["404", "accessibility", "contact", "guides", "privacy", "service-call", "thanks"];
 // Pages with their own form (a files entry in special_pages), kept out of both folder views.
-const SPECIAL_PAGES = ["ai-solutions", "ipecs-cloud", "call-center-new"];
+const SPECIAL_PAGES = ["ai-solutions", "ipecs-cloud", "call-center"];
 const specialEntry = (slug) => col("special_pages").files.find((f) => f.file === `src/pages/${slug}.md`);
 const pageFiles = () => fs.readdirSync(path.join(ROOT, "src/pages")).filter((f) => f.endsWith(".md"));
 const pageFm = (file) => YAML.parse(fs.readFileSync(path.join(ROOT, "src/pages", file), "utf8").match(/^---\n([\s\S]*?)\n---/)[1]);
@@ -243,8 +243,8 @@ test("IPECS Cloud content has the shape the template expects", () => {
 });
 
 
-// ---- the new call-center page (preview address until it replaces /call-center/): its own form
-const CC = "call-center-new";
+// ---- the new call-center page (/call-center/): its own form
+const CC = "call-center";
 const CC_CARDS = ["queues", "reports", "partners"];
 test("the call-center page has its own form with fixed sections", () => {
   const entry = specialEntry(CC);

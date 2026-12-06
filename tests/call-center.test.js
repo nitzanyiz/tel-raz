@@ -1,4 +1,4 @@
-// The new call-center page (preview address until the owner swaps it in): fixed
+// The new call-center page (/call-center/): fixed
 // sections - overview, quote strip, queues, highlights, reports, partners - filled
 // from front matter, built from the blocks it shares with IPECS Cloud.
 // Expectations are computed from the front matter, and texts are only checked
@@ -13,7 +13,7 @@ const cheerio = require("cheerio");
 const { buildSite, load, ROOT } = require("./helpers/build");
 const { buildCopy } = require("./helpers/build-copy");
 
-const SLUG = "call-center-new"; // the only place naming the page
+const SLUG = "call-center"; // the only place naming the page
 const FILE = path.join(ROOT, `src/pages/${SLUG}.md`);
 const fm = () => YAML.parse(fs.readFileSync(FILE, "utf8").match(/^---\n([\s\S]*?)\n---/)[1]);
 const page = () => load(buildSite("preview"), `/${SLUG}/`);
@@ -145,8 +145,12 @@ test("without the contact form, the strip's button goes to the contact page", ()
   assert.strictEqual($(".ipc-band a").attr("href"), "/contact/");
 });
 
-test("preview address: not in the menu and not in the sitemap", () => {
-  const d = fm();
-  assert.strictEqual(d.sitemap, false);
-  assert.ok(!d.menu || d.menu.inMenu === false);
+test("the page is public: in the sitemap, indexable, with a canonical address", () => {
+  assert.strictEqual(fm().sitemap, true);
+  const prod = load(buildSite("prod"), `/${SLUG}/`);
+  assert.strictEqual(prod('link[rel="canonical"]').attr("href"), `https://tel-raz.com/${SLUG}/`);
+  assert.strictEqual(prod('meta[name="robots"][content="noindex"]').length, 0);
+  const sitemap = fs.readFileSync(path.join(buildSite("prod"), "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes(`https://tel-raz.com/${SLUG}/`));
 });
+
