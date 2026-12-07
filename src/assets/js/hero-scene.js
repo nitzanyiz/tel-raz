@@ -79,15 +79,19 @@
   // Desktop spot for an object, kept clear of the text: at each size (full, then
   // a little smaller) take the shortest move out (left, right, up or down) that
   // stays inside the hero; a small bleed past the side edges is fine.
-  function placeClear(o, unit, top, T) {
+  function placeClear(o, unit, top, T, placed) {
     const homeX = o.x * W, homeY = top + o.y * (H - top);
     let best = null;
-    for (const k of [1, .9, .8, .7]) {
+    for (const k of [1, .9, .8, .7, .6, .5]) {
       setSize(o, o.baseW * unit * k);
       const fits = (x, y) => x - o.w * .3 >= 0 && x + o.w * .3 <= W && y - o.h / 2 >= top && y + o.h / 2 <= H;
       const x = Math.min(W - o.w * .3, Math.max(o.w * .3, homeX)), y = Math.min(H - o.h / 2, Math.max(top + o.h / 2, homeY));
-      const spots = [[x, y], [T.left - o.w / 2, y], [T.right + o.w / 2, y], [x, T.top - o.h / 2], [x, T.bottom + o.h / 2]]
-        .filter(([sx, sy]) => fits(sx, sy) && !overlaps({ left: sx - o.w / 2, right: sx + o.w / 2, top: sy - o.h / 2, bottom: sy + o.h / 2 }, T))
+      // other objects already placed are obstacles too (with a little air between)
+      const gap = 8, clear = (sx, sy) => !overlaps({ left: sx - o.w / 2, right: sx + o.w / 2, top: sy - o.h / 2, bottom: sy + o.h / 2 }, T)
+        && placed.every((p) => !overlaps({ left: sx - o.w / 2 - gap, right: sx + o.w / 2 + gap, top: sy - o.h / 2 - gap, bottom: sy + o.h / 2 + gap }, boxOf(p)));
+      const around = placed.flatMap((p) => [[p.cx - p.w / 2 - gap - o.w / 2, y], [p.cx + p.w / 2 + gap + o.w / 2, y], [x, p.cy - p.h / 2 - gap - o.h / 2], [x, p.cy + p.h / 2 + gap + o.h / 2]]);
+      const spots = [[x, y], [T.left - o.w / 2, y], [T.right + o.w / 2, y], [x, T.top - o.h / 2], [x, T.bottom + o.h / 2], ...around]
+        .filter(([sx, sy]) => fits(sx, sy) && clear(sx, sy))
         .map(([sx, sy]) => ({ x: sx, y: sy, k, d: Math.hypot(sx - homeX, sy - homeY) }));
       const near = spots.sort((a, b) => a.d - b.d)[0];
       if (near && (!best || near.d < best.d)) best = near;
@@ -121,7 +125,8 @@
         });
       });
     } else {
-      for (const o of objs) placeClear(o, unit, top, T);
+      const placed = [];
+      for (const o of objs) { placeClear(o, unit, top, T, placed); placed.push(o); }
     }
     for (const o of objs) o.el.style.width = o.w + "px";
 
