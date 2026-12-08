@@ -1,3 +1,6 @@
+/* Netlify injects a "Powered by Netlify" badge (a frame) on the free plan. Hide it. */
+#nl-badge-frame, iframe[id^="nl-badge"], iframe[src*="netlify"][src*="badge"] { display: none !important; }
+
 /* טלרז תקשורת מתקדמת - site styles. Colors come from the logo. */
 :root {
   --navy: #33394f;
