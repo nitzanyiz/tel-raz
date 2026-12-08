@@ -36,6 +36,13 @@
     });
   }
 
+  // Turns a failed GitHub response into { status, message, scopes } so the modal can say why.
+  async function describe(res) {
+    var message = "";
+    try { message = (await res.json()).message || ""; } catch (e) { /* no JSON body */ }
+    return { status: res.status, message: message, scopes: res.headers.get("x-oauth-scopes") };
+  }
+
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
   function problem(res) {
@@ -44,12 +51,16 @@
     return "משהו השתבש (קוד " + res.status + "). נסו שוב, ואם זה חוזר - פנו למפתח.";
   }
   function failure(e) {
-    return e && typeof e.status === "number" ? problem(e) : "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.";
+    if (!e || typeof e.status !== "number") return "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.";
+    // Technical line for the developer: GitHub's own reason and the permissions of this login.
+    var detail = "GitHub: " + e.status + (e.message ? " " + e.message : "") +
+      (e.scopes !== null && e.scopes !== undefined ? " | scopes: " + (e.scopes || "none") : "");
+    return problem(e) + "\n" + detail;
   }
 
   async function pendingChanges() {
     var res = await gh("/compare/production...master");
-    if (!res.ok) throw res;
+    if (!res.ok) throw await describe(res);
     return (await res.json()).ahead_by;
   }
 
@@ -65,7 +76,7 @@
     var before = await latestRun();
     var started = Date.now();
     var res = await gh("/actions/workflows/" + WORKFLOW + "/dispatches", { method: "POST", body: { ref: "master" } });
-    if (!res.ok) throw res;
+    if (!res.ok) throw await describe(res);
     var run = null;
     for (var i = 0; i < 72; i++) {
       await wait(5000);
@@ -87,7 +98,7 @@
     "align-items:center;justify-content:center;direction:rtl;font-family:system-ui,Arial,sans-serif}" +
     "#publish-box{background:#fff;color:#1c2433;border-radius:12px;max-width:440px;width:90%;padding:24px;" +
     "box-shadow:0 10px 40px rgba(0,0,0,.4)}" +
-    "#publish-box h2{margin:0 0 10px;font-size:20px}#publish-box p{margin:0 0 18px;line-height:1.6;font-size:16px}" +
+    "#publish-box h2{margin:0 0 10px;font-size:20px}#publish-box p{margin:0 0 18px;line-height:1.6;font-size:16px;white-space:pre-line}" +
     "#publish-box p.publish-good{color:#2e7d32;font-weight:600}#publish-box p.publish-bad{color:#c62828;font-weight:600}" +
     "#publish-box a.publish-link{display:inline-block;margin:0 0 18px;font-size:16px;color:#1a56b0;font-weight:600}" +
     "#publish-actions{display:flex;gap:10px}" +
