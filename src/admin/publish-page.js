@@ -1,6 +1,9 @@
-// "פרסום האתר" page inside the admin panel (Sveltia CMS), added with CMS.registerCustomPage:
-// it appears in the CMS's own main menu, and only after sign-in.
-// Its red button does what the GitHub action "פרסום האתר" does: it starts that workflow
+// "פרסום האתר" rocket in the admin panel (Sveltia CMS).
+// The rocket is a page registered with CMS.registerCustomPage, so it sits in the CMS's own
+// top bar and exists only after sign-in. Clicking it does not leave the current page: it opens
+// a confirmation modal over it (the click is caught before the CMS navigates). If someone opens
+// the page's address directly, the same modal opens and closing it goes back.
+// Confirming does what the GitHub action "פרסום האתר" does: starts that workflow
 // (.github/workflows/publish.yml), which builds master and moves production up to it.
 // It uses the editor's own GitHub login (the one the CMS saved), so only people with
 // write access to the repository can publish. No secret key is stored anywhere.
@@ -8,6 +11,7 @@
   var REPO = "nitzanyiz/tel-raz";
   var WORKFLOW = "publish.yml";
   var API = "https://api.github.com/repos/" + REPO;
+  var ICON = "rocket_launch";
 
   function token() {
     try {
@@ -38,6 +42,9 @@
     if (res.status === 403 || res.status === 404) return "אין לך הרשאה לפרסם. פנו למפתח.";
     return "משהו השתבש (קוד " + res.status + "). נסו שוב, ואם זה חוזר - פנו למפתח.";
   }
+  function failure(e) {
+    return e && typeof e.status === "number" ? problem(e) : "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.";
+  }
 
   async function pendingChanges() {
     var res = await gh("/compare/production...master");
@@ -52,13 +59,12 @@
     return runs && runs[0] ? runs[0] : null;
   }
 
-  // Starts the workflow and follows it to the end (up to ~6 minutes). Reports through say(text, kind).
-  async function runPublish(say) {
+  // Starts the workflow and follows it to the end (up to ~6 minutes). Returns "success" | "failed" | "unknown".
+  async function runPublish() {
     var before = await latestRun();
     var started = Date.now();
     var res = await gh("/actions/workflows/" + WORKFLOW + "/dispatches", { method: "POST", body: { ref: "master" } });
     if (!res.ok) throw res;
-    say("הפרסום התחיל... זה לוקח כדקה-שתיים.", "info");
     var run = null;
     for (var i = 0; i < 72; i++) {
       await wait(5000);
@@ -69,87 +75,134 @@
       }
       if (Date.now() - started > 360000) break;
     }
-    if (run && run.status === "completed" && run.conclusion === "success") {
-      say("הפרסום הצליח. האתר האמיתי יתעדכן תוך דקה בערך.", "good");
-    } else if (run && run.status === "completed") {
-      say("הפרסום נכשל, והאתר האמיתי לא השתנה. אל תנסו שוב ושוב - פנו למפתח.", "bad");
-    } else {
-      say("הפרסום עדיין רץ או לא התחיל. בדקו שוב בעוד כמה דקות; אם האתר לא התעדכן - פנו למפתח.", "info");
-    }
+    if (run && run.status === "completed") return run.conclusion === "success" ? "success" : "failed";
+    return "unknown";
   }
 
-  var COLORS = { info: "#1c2433", good: "#2e7d32", bad: "#c62828" };
+  // ---------------------------------------------------------------- modal
+  var style = document.createElement("style");
+  style.textContent =
+    "#publish-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;" +
+    "align-items:center;justify-content:center;direction:rtl;font-family:system-ui,Arial,sans-serif}" +
+    "#publish-box{background:#fff;color:#1c2433;border-radius:12px;max-width:440px;width:90%;padding:24px;" +
+    "box-shadow:0 10px 40px rgba(0,0,0,.4)}" +
+    "#publish-box h2{margin:0 0 10px;font-size:20px}#publish-box p{margin:0 0 18px;line-height:1.6;font-size:16px}" +
+    "#publish-box p.publish-good{color:#2e7d32;font-weight:600}#publish-box p.publish-bad{color:#c62828;font-weight:600}" +
+    "#publish-actions{display:flex;gap:10px}" +
+    "#publish-actions button{border-radius:8px;padding:10px 20px;font:600 15px system-ui,Arial,sans-serif;" +
+    "cursor:pointer;border:1px solid #c62828;background:#fff;color:#c62828}" +
+    "#publish-actions button.publish-primary{background:#c62828;color:#fff}";
+  document.head.appendChild(style);
 
-  function PublishPage() {
-    var React = window.CMS.React;
-    var h = React.createElement;
-    // step: idle | checking | confirm | running
-    var st = React.useState({ step: "idle", text: "", kind: "info" });
-    var state = st[0], setState = st[1];
-    var say = function (text, kind) { setState({ step: state.step, text: text, kind: kind }); };
+  function openModal(onClose) {
+    if (document.getElementById("publish-overlay")) return;
+    var overlay = document.createElement("div");
+    overlay.id = "publish-overlay";
+    overlay.innerHTML =
+      '<div id="publish-box" role="alertdialog" aria-modal="true"><h2></h2><p></p><div id="publish-actions"></div></div>';
+    var box = overlay.firstChild;
+    var busy = false;
 
-    async function start() {
-      setState({ step: "checking", text: "", kind: "info" });
-      try {
-        var pending = await pendingChanges();
-        if (pending === 0) {
-          setState({ step: "idle", text: "אין שינויים לפרסום. האתר האמיתי כבר מעודכן.", kind: "info" });
-        } else {
-          setState({ step: "confirm", text: "", kind: "info" });
-        }
-      } catch (e) {
-        setState({ step: "idle", text: e && typeof e.status === "number" ? problem(e) : "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.", kind: "bad" });
-      }
+    function close() {
+      overlay.remove();
+      if (onClose) onClose();
     }
+    // buttons: [{ id, label, primary, onClick }]
+    function show(title, text, kind, buttons) {
+      box.querySelector("h2").textContent = title;
+      var p = box.querySelector("p");
+      p.textContent = text;
+      p.className = kind ? "publish-" + kind : "";
+      var actions = box.querySelector("#publish-actions");
+      actions.textContent = "";
+      (buttons || []).forEach(function (b) {
+        var el = document.createElement("button");
+        el.type = "button";
+        el.id = b.id;
+        el.textContent = b.label;
+        if (b.primary) el.className = "publish-primary";
+        el.onclick = b.onClick;
+        actions.appendChild(el);
+      });
+    }
+    var closeBtn = { id: "publish-close", label: "סגירה", onClick: close };
+
+    overlay.addEventListener("click", function (e) { if (e.target === overlay && !busy) close(); });
+    document.addEventListener("keydown", function onKey(e) {
+      if (!document.body.contains(overlay)) return document.removeEventListener("keydown", onKey);
+      if (e.key === "Escape" && !busy) close();
+    });
+    document.body.appendChild(overlay);
 
     async function confirmed() {
-      setState({ step: "running", text: "", kind: "info" });
-      var report = function (text, kind) { setState({ step: "running", text: text, kind: kind }); };
+      busy = true;
+      show("מפרסם...", "הפרסום התחיל. זה לוקח כדקה-שתיים, אפשר להישאר כאן.", "", []);
       try {
-        await runPublish(report);
-        setState(function (s) { return { step: "idle", text: s.text, kind: s.kind }; });
+        var result = await runPublish();
+        busy = false;
+        if (result === "success") show("הפרסום הצליח", "האתר האמיתי יתעדכן תוך דקה בערך.", "good", [closeBtn]);
+        else if (result === "failed") show("הפרסום נכשל", "האתר האמיתי לא השתנה. אל תנסו שוב ושוב - פנו למפתח.", "bad", [closeBtn]);
+        else show("הפרסום עדיין רץ", "בדקו שוב בעוד כמה דקות. אם האתר לא התעדכן - פנו למפתח.", "", [closeBtn]);
       } catch (e) {
-        setState({ step: "idle", text: e && typeof e.status === "number" ? problem(e) : "אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.", kind: "bad" });
+        busy = false;
+        show("הפרסום לא התחיל", failure(e), "bad", [closeBtn]);
       }
     }
 
-    var btn = function (label, onClick, extra) {
-      return h("button", Object.assign({
-        type: "button",
-        onClick: onClick,
-        style: Object.assign({ background: "#c62828", color: "#fff", border: "1px solid #c62828", borderRadius: 8,
-          padding: "12px 24px", font: "600 16px system-ui, Arial, sans-serif", cursor: "pointer" }, extra && extra.style),
-      }, extra && extra.props), label);
-    };
-
-    var busy = state.step === "checking" || state.step === "running";
-    var children = [
-      h("h1", { key: "t", style: { margin: "0 0 12px", fontSize: 26 } }, "פרסום האתר"),
-      h("p", { key: "p", style: { margin: "0 0 20px", lineHeight: 1.6, fontSize: 16 } },
-        "כל מה ששמרתם עד עכשיו מופיע בתצוגה המקדימה. הכפתור הזה מעלה אותו לאתר האמיתי (tel-raz.com)."),
-    ];
-
-    if (state.step === "confirm") {
-      children.push(
-        h("div", { key: "c", role: "alertdialog", style: { border: "2px solid #c62828", borderRadius: 12, padding: 20, maxWidth: 480, background: "#fff5f5", marginBottom: 16 } },
-          h("h2", { style: { margin: "0 0 8px", fontSize: 20 } }, "לפרסם את האתר?"),
-          h("p", { style: { margin: "0 0 16px", lineHeight: 1.6 } },
-            "כל השינויים ששמרתם יעלו עכשיו לאתר האמיתי ויהיו גלויים ללקוחות. בדקתם אותם בתצוגה המקדימה? כל פרסום נספר במכסה החודשית."),
-          h("div", { style: { display: "flex", gap: 10 } },
-            btn("כן, לפרסם", confirmed, { props: { id: "publish-yes" } }),
-            btn("ביטול", function () { setState({ step: "idle", text: "", kind: "info" }); },
-              { style: { background: "#fff", color: "#c62828" }, props: { id: "publish-cancel" } })))
-      );
-    } else {
-      children.push(btn(busy ? "רגע..." : "פרסום האתר", start, { props: { id: "publish-start", disabled: busy }, style: busy ? { opacity: 0.6, cursor: "default" } : {} }));
+    async function start() {
+      busy = true;
+      show("בודק...", "בודק אם יש שינויים שממתינים לפרסום.", "", []);
+      try {
+        var pending = await pendingChanges();
+        busy = false;
+        if (pending === 0) {
+          show("אין מה לפרסם", "אין שינויים לפרסום. האתר האמיתי כבר מעודכן.", "", [closeBtn]);
+        } else {
+          show(
+            "לפרסם את האתר?",
+            "כל השינויים ששמרתם יעלו עכשיו לאתר האמיתי (tel-raz.com) ויהיו גלויים ללקוחות. " +
+              "בדקתם אותם בתצוגה המקדימה? כל פרסום נספר במכסה החודשית.",
+            "",
+            [
+              { id: "publish-yes", label: "כן, לפרסם", primary: true, onClick: confirmed },
+              { id: "publish-cancel", label: "ביטול", onClick: close },
+            ]
+          );
+          var cancel = document.getElementById("publish-cancel");
+          if (cancel) cancel.focus();
+        }
+      } catch (e) {
+        busy = false;
+        show("לא ניתן לבדוק", failure(e), "bad", [closeBtn]);
+      }
     }
-
-    if (state.text) {
-      children.push(h("p", { key: "m", id: "publish-message", role: "status", style: { marginTop: 16, fontSize: 16, fontWeight: 600, color: COLORS[state.kind] || COLORS.info } }, state.text));
-    }
-
-    return h("div", { dir: "rtl", style: { padding: 32, fontFamily: "system-ui, Arial, sans-serif", color: "#1c2433" } }, children);
+    start();
   }
 
-  window.CMS.registerCustomPage({ id: "publish", label: "פרסום האתר", icon: "rocket_launch", component: PublishPage });
+  // Catch a click on the rocket before the CMS navigates to its page, and show the modal instead.
+  document.addEventListener(
+    "click",
+    function (e) {
+      var item = e.target && e.target.closest ? e.target.closest('[aria-label="Switch Page"] a, [aria-label="Switch Page"] button, [aria-label="Switch Page"] [role="tab"]') : null;
+      if (!item || (item.textContent || "").indexOf(ICON) === -1) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openModal();
+    },
+    true
+  );
+
+  // Fallback: the page itself (opened by its address) shows the same modal, and closing goes back.
+  function PublishPage() {
+    var React = window.CMS.React;
+    React.useEffect(function () {
+      openModal(function () {
+        if (window.history.length > 1) window.history.back();
+        else window.location.hash = "#/collections";
+      });
+    }, []);
+    return React.createElement("div");
+  }
+
+  window.CMS.registerCustomPage({ id: "publish", label: "פרסום האתר", icon: ICON, component: PublishPage });
 })();
