@@ -12,6 +12,7 @@
   var WORKFLOW = "publish.yml";
   var API = "https://api.github.com/repos/" + REPO;
   var ICON = "rocket_launch";
+  var PREVIEW_URL = "https://master--tel-raz.netlify.app";
 
   function token() {
     try {
@@ -88,6 +89,7 @@
     "box-shadow:0 10px 40px rgba(0,0,0,.4)}" +
     "#publish-box h2{margin:0 0 10px;font-size:20px}#publish-box p{margin:0 0 18px;line-height:1.6;font-size:16px}" +
     "#publish-box p.publish-good{color:#2e7d32;font-weight:600}#publish-box p.publish-bad{color:#c62828;font-weight:600}" +
+    "#publish-box a.publish-link{display:inline-block;margin:0 0 18px;font-size:16px;color:#1a56b0;font-weight:600}" +
     "#publish-actions{display:flex;gap:10px}" +
     "#publish-actions button{border-radius:8px;padding:10px 20px;font:600 15px system-ui,Arial,sans-serif;" +
     "cursor:pointer;border:1px solid #c62828;background:#fff;color:#c62828}" +
@@ -99,7 +101,7 @@
     var overlay = document.createElement("div");
     overlay.id = "publish-overlay";
     overlay.innerHTML =
-      '<div id="publish-box" role="alertdialog" aria-modal="true"><h2></h2><p></p><div id="publish-actions"></div></div>';
+      '<div id="publish-box" role="alertdialog" aria-modal="true"><h2></h2><p></p><div id="publish-link-slot"></div><div id="publish-actions"></div></div>';
     var box = overlay.firstChild;
     var busy = false;
 
@@ -107,12 +109,24 @@
       overlay.remove();
       if (onClose) onClose();
     }
-    // buttons: [{ id, label, primary, onClick }]
-    function show(title, text, kind, buttons) {
+    // buttons: [{ id, label, primary, onClick }]; withPreviewLink adds a link to the preview site
+    function show(title, text, kind, buttons, withPreviewLink) {
       box.querySelector("h2").textContent = title;
       var p = box.querySelector("p");
       p.textContent = text;
       p.className = kind ? "publish-" + kind : "";
+      var slot = box.querySelector("#publish-link-slot");
+      slot.textContent = "";
+      if (withPreviewLink) {
+        var a = document.createElement("a");
+        a.id = "publish-preview-link";
+        a.className = "publish-link";
+        a.href = PREVIEW_URL;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "פתיחת התצוגה המקדימה בלשונית חדשה";
+        slot.appendChild(a);
+      }
       var actions = box.querySelector("#publish-actions");
       actions.textContent = "";
       (buttons || []).forEach(function (b) {
@@ -166,7 +180,8 @@
             [
               { id: "publish-yes", label: "כן, לפרסם", primary: true, onClick: confirmed },
               { id: "publish-cancel", label: "ביטול", onClick: close },
-            ]
+            ],
+            true
           );
           var cancel = document.getElementById("publish-cancel");
           if (cancel) cancel.focus();
