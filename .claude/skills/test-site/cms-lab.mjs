@@ -24,6 +24,10 @@ fs.writeFileSync(path.join(lab, "admin/config.yml"), YAML.stringify(config));
 const html = fs.readFileSync(path.join(ROOT, "src/admin/index.html"), "utf8")
   .replace("<script", '<link rel="cms-seed-url" href="/seed/manifest.json">\n  <script');
 fs.writeFileSync(path.join(lab, "admin/index.html"), html);
+// The admin page's own scripts (e.g. the publish page) are served too.
+for (const f of fs.readdirSync(path.join(ROOT, "src/admin")).filter((f) => f.endsWith(".js"))) {
+  fs.copyFileSync(path.join(ROOT, "src/admin", f), path.join(lab, "admin", f));
+}
 
 // Seed: a copy of src/ plus the manifest the test-repo backend reads.
 fs.cpSync(path.join(ROOT, "src"), path.join(lab, "seed/src"), { recursive: true });

@@ -34,16 +34,16 @@ test("admin page loads a pinned sveltia version and is noindexed", () => {
   assert.match(html, /<meta name="robots" content="noindex">/);
 });
 
-test("the publish button targets this repo's publish workflow and the admin page loads it", () => {
+test("the publish page targets this repo's publish workflow and the admin page loads it", () => {
   const html = fs.readFileSync(path.join(ROOT, "src/admin/index.html"), "utf8");
-  assert.match(html, /<script src="\/admin\/publish-button\.js"><\/script>/);
-  const js = fs.readFileSync(path.join(ROOT, "src/admin/publish-button.js"), "utf8");
+  assert.match(html, /<script src="\/admin\/publish-page\.js"><\/script>/);
+  const js = fs.readFileSync(path.join(ROOT, "src/admin/publish-page.js"), "utf8");
   assert.ok(js.includes(`REPO = "${config.backend.repo}"`), "same repo as the CMS backend");
   const workflow = js.match(/WORKFLOW = "([^"]+)"/)[1];
   const yml = YAML.parse(fs.readFileSync(path.join(ROOT, ".github/workflows", workflow), "utf8"));
   assert.ok(yml.on.workflow_dispatch !== undefined, "the workflow can be started by hand");
   assert.ok(js.includes(`ref: "${config.backend.branch}"`), "publishes the branch the CMS saves to");
-  require("node:child_process").execFileSync(process.execPath, ["--check", path.join(ROOT, "src/admin/publish-button.js")]);
+  require("node:child_process").execFileSync(process.execPath, ["--check", path.join(ROOT, "src/admin/publish-page.js")]);
 });
 
 test("settings fields validate their format", () => {
